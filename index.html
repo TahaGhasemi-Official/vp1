@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TahaGhasemi · ویدیو پایتون شماره یک</title>
+    <!-- فونت زیبا و مدرن (Vazirmatn از گوگل فونتس) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;300;400;600;800&display=swap" rel="stylesheet">
+    <!-- آیکون‌ها (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ---------- متغیرهای روز و شب ---------- */
+        :root {
+            --bg-gradient: linear-gradient(145deg, #ffffff 0%, #e0f0ff 100%);
+            --text-primary: #0a2a44;
+            --text-secondary: #1e4b6e;
+            --glass-bg: rgba(255, 255, 255, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --glass-shadow: rgba(0, 100, 200, 0.15);
+            --video-border: rgba(0, 140, 255, 0.3);
+            --accent-blue: #0077ff;
+            --accent-soft: #cce6ff;
+            --icon-color: #0a2a44;
+            --header-bg: rgba(255, 255, 255, 0.4);
+        }
+
+        body.dark {
+            --bg-gradient: linear-gradient(145deg, #0b0f1a 0%, #1a2638 100%);
+            --text-primary: #eef7ff;
+            --text-secondary: #aac8e0;
+            --glass-bg: rgba(10, 20, 35, 0.6);
+            --glass-border: rgba(100, 180, 255, 0.3);
+            --glass-shadow: rgba(0, 0, 0, 0.6);
+            --video-border: rgba(0, 180, 255, 0.5);
+            --accent-blue: #3b9eff;
+            --accent-soft: #0d2a44;
+            --icon-color: #eef7ff;
+            --header-bg: rgba(10, 25, 45, 0.5);
+        }
+
+        /* ---------- ریست و پایه ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--bg-gradient);
+            font-family: 'Vazirmatn', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            transition: background 0.4s ease, color 0.3s ease;
+            color: var(--text-primary);
+        }
+
+        /* کانتینر شیشه‌ای اصلی */
+        .glass-wrapper {
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        /* ---------- هدر شیشه‌ای بالای صفحه ---------- */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2rem;
+            background: var(--header-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 60px;
+            box-shadow: 0 15px 35px var(--glass-shadow);
+            transition: background 0.4s, border 0.3s, box-shadow 0.4s;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--accent-blue), #8a2be2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px var(--glass-shadow);
+            transition: 0.3s;
+            font-family: 'Vazirmatn', sans-serif;
+            line-height: 1.2;
+        }
+
+        /* دکمه تغییر تم */
+        .theme-toggle {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--icon-color);
+            font-size: 1.5rem;
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px var(--glass-shadow);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.08);
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        /* ---------- باکس ویدیو با طراحی انحصاری شیشه‌ای ---------- */
+        .video-container {
+            position: relative;
+            width: 100%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid var(--video-border);
+            border-radius: 2.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 25px 50px -8px var(--glass-shadow),
+                        0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+            transition: border 0.3s, box-shadow 0.3s, background 0.4s;
+            overflow: hidden;
+            /* لبه درخشان */
+            &::before {
+                content: '';
+                position: absolute;
+                top: -2px;
+                left: -2px;
+                right: -2px;
+                bottom: -2px;
+                border-radius: 2.5rem;
+                background: linear-gradient(45deg, var(--accent-blue), transparent 40%, transparent 60%, var(--accent-blue));
+                opacity: 0.15;
+                z-index: -1;
+                pointer-events: none;
+            }
+        }
+
+        /* خود ویدیو */
+        video {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 1.8rem;
+            background: #000;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            outline: none;
+            /* جلوگیری از منوی راست کلیک و دانلود */
+            pointer-events: auto; /* اسکرول و کنترل‌ها کار کنند */
+        }
+
+        /* حذف دکمه دانلود در کروم/اج (در صورت پشتیبانی) */
+        video::-internal-media-controls-download-button {
+            display: none;
+        }
+        video::-webkit-media-controls-enclosure {
+            overflow: hidden;
+        }
+        video::-webkit-media-controls-panel {
+            width: calc(100% + 30px); /* کمی تنظیم برای مخفی کردن دانلود */
+        }
+
+        /* ---------- فوتر (Powered by) ---------- */
+        .footer {
+            text-align: center;
+            padding: 0.5rem 0;
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: var(--text-secondary);
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(4px);
+            transition: color 0.3s;
+        }
+
+        .footer a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px dotted var(--accent-blue);
+            transition: 0.2s;
+            padding: 0.2rem 0.4rem;
+            border-radius: 8px;
+        }
+
+        .footer a:hover {
+            background: var(--accent-blue);
+            color: #fff;
+            border-bottom-color: transparent;
+            box-shadow: 0 4px 12px rgba(0, 119, 255, 0.3);
+        }
+
+        /* ---------- ریسپانسیو ---------- */
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            .header { padding: 0.8rem 1.2rem; }
+            .logo { font-size: 1.5rem; }
+            .theme-toggle { width: 40px; height: 40px; font-size: 1.2rem; }
+            .video-container { padding: 0.8rem; border-radius: 2rem; }
+            video { border-radius: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glass-wrapper">
+        <!-- هدر با لوگو و آیکون تم -->
+        <header class="header">
+            <div class="logo">TahaGhasemi</div>
+            <button class="theme-toggle" id="themeToggle" aria-label="تغییر تم روز/شب">
+                <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+        </header>
+
+        <!-- باکس ویدیو با طراحی شیشه‌ای -->
+        <div class="video-container">
+            <!-- ویدیو: با قابلیت پخش و عقب رفتن، بدون جلو رفتن (با جاوااسکریپت) -->
+            <video id="myVideo" controls controlsList="nodownload noplaybackrate" disablePictureInPicture>
+                <!-- ویدیوی نمونه (MP4) -->
+                <source src="1.mp4" type="video/mp4">
+                مرورگر شما از ویدیو پشتیبانی نمی‌کند.
+            </video>
+        </div>
+
+        <!-- فوتر با لینک -->
+        <div class="footer">
+            Powered by <a href="https://tahaghasemi-official.github.io/about" target="_blank" rel="noopener">TahaGhasemi</a>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ---------- تم روز و شب ----------
+            const body = document.body;
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = document.getElementById('themeIcon');
+
+            // بررسی تم ذخیره‌شده در localStorage (اختیاری)
+            const currentTheme = localStorage.getItem('theme');
+            if (currentTheme === 'dark') {
+                body.classList.add('dark');
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                // پیش‌فرض روز
+                body.classList.remove('dark');
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+
+            themeToggle.addEventListener('click', () => {
+                body.classList.toggle('dark');
+                const isDark = body.classList.contains('dark');
+                // ذخیره در localStorage
+                localStorage.setItem('theme', isDark ? 'dark' : 'light');
+                // تغییر آیکون
+                if (isDark) {
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                } else {
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                }
+            });
+
+            // ---------- کنترل ویدیو: جلوگیری از جلو بردن (فقط عقب) ----------
+            const video = document.getElementById('myVideo');
+            // ذخیره آخرین زمان مجاز (بیشترین زمانی که کاربر تا حالا دیده)
+            let maxAllowedTime = 0;
+            // پرچم برای جلوگیری از حلقه بی‌نهایت هنگام تغییر زمان توسط خودمان
+            let isSeekingProgrammatically = false;
+
+            // به‌روزرسانی maxAllowedTime هنگام پخش عادی
+            video.addEventListener('timeupdate', () => {
+                // اگر ویدیو در حال پخش عادی است (نه seek)، maxAllowedTime را به‌روز کن
+                if (!video.seeking && !isSeekingProgrammatically) {
+                    // فقط اگر زمان فعلی از maxAllowedTime بیشتر باشد آن را افزایش بده
+                    if (video.currentTime > maxAllowedTime) {
+                        maxAllowedTime = video.currentTime;
+                    }
+                }
+            });
+
+            // هنگام شروع seek (کاربر تایم‌لاین را می‌کشد)
+            video.addEventListener('seeking', () => {
+                // اگر خودمان باعث seek نشده باشیم
+                if (!isSeekingProgrammatically) {
+                    // اگر کاربر می‌خواهد به زمان جلوتر از maxAllowedTime برود، اجازه نده
+                    if (video.currentTime > maxAllowedTime) {
+                        // برگردان به maxAllowedTime
+                        isSeekingProgrammatically = true;
+                        video.currentTime = maxAllowedTime;
+                        // کمی تاخیر برای اطمینان از اعمال تغییر
+                        setTimeout(() => {
+                            isSeekingProgrammatically = false;
+                        }, 50);
+                    }
+                    // اگر عقب برود، مشکلی نیست
+                }
+            });
+
+            // همچنین هنگام ended (پایان ویدیو) maxAllowedTime را به انتها برسان تا اگر دوباره پخش شد اجازه جلو رفتن تا انتها باشد
+            video.addEventListener('ended', () => {
+                maxAllowedTime = video.duration;
+            });
+
+            // جلوگیری از دانلود از طریق راست کلیک (اختیاری)
+            video.addEventListener('contextmenu', (e) => {
+                e.preventDefault();
+                // می‌توانید یک پیام کوچک نشان دهید، اما فقط مسدود می‌کنیم
+            });
+
+            // غیرفعال کردن دانلود از طریق کنترل‌ها (با استفاده از controlsList که در HTML تنظیم شده)
+            // همچنین در بعضی مرورگرها می‌توان با CSS دکمه دانلود را مخفی کرد (انجام شده)
+
+            // جلوگیری از دوبار کلیک برای تمام صفحه (اختیاری) - ولی بهتر است کاربر بتواند تمام صفحه کند
+            // اما برای جلوگیری از دسترسی به دانلود از طریق منوی مرورگر، فقط راست کلیک مسدود شد.
+
+            // نکته: برای جلوگیری کامل از دانلود در تمام مرورگرها، نمی‌توان به طور کامل جلوگیری کرد
+            // اما این روش تا حد زیادی مانع می‌شود.
+
+            // اطمینان از اینکه maxAllowedTime در ابتدا صفر است و با شروع پخش درست کار می‌کند
+            video.addEventListener('play', () => {
+                // اگر maxAllowedTime هنوز صفر است (شروع پخش)، مقداردهی اولیه
+                if (maxAllowedTime === 0) {
+                    maxAllowedTime = video.currentTime;
+                }
+            });
+
+            // همچنین اگر کاربر ویدیو را از ابتدا پخش کند، maxAllowedTime به‌روز می‌شود
+            video.addEventListener('loadedmetadata', () => {
+                maxAllowedTime = 0; // با شروع از صفر
+            });
+
+            // یک نکته: اگر کاربر عقب برود و دوباره پخش کند، maxAllowedTime همان‌طور که بود باقی می‌ماند
+            // و به‌روزرسانی می‌شود (چون timeupdate هنگام پخش جلو می‌رود)
+        })();
+    </script>
+</body>
+</html>
